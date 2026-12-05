@@ -13,8 +13,11 @@ class _Summary(Protocol):
 
 
 def ingest_summary_report(summaries: Iterable[_Summary]) -> Report:
+    summaries = list(summaries)
+    rows_read = sum(summary.rows_read for summary in summaries)
+    loaded = sum(summary.loaded for summary in summaries)
     report = Report(
-        title="Member files loaded",
+        title=f"Member files loaded: {loaded * 100 // rows_read}% of rows",
         columns=["File", "Employer", "Rows read", "Loaded"],
     )
     for summary in summaries:
