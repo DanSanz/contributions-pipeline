@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from datetime import date
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 
 from scheme_common.dates import format_uk_date
 
@@ -11,7 +11,9 @@ def uk_date(value: date | None) -> str:
 
 
 def money(value: Decimal | None) -> str:
-    return f"{value:,.2f}" if value is not None else ""
+    if value is None:
+        return ""
+    return f"{value.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP):,.2f}"
 
 
 def days(count: int) -> str:
