@@ -1,0 +1,26 @@
+# The unit tests of contributions-pipeline, on the gate-demo branch only.
+# Branch protection makes the job unit-tests a required check on gate-demo.
+name: Unit tests
+
+on:
+  pull_request:
+    branches: [gate-demo]
+  push:
+    branches: [gate-demo]
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m pytest tests/unit -q
