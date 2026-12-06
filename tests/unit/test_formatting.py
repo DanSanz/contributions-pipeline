@@ -12,6 +12,15 @@ def test_money_none_is_blank():
     assert money(None) == ""
 
 
+def test_money_rounds_half_penny_up():
+    assert money(Decimal("0.125")) == "0.13"
+    assert money(Decimal("1234.565")) == "1,234.57"
+
+
+def test_money_rounds_negative_half_penny_away_from_zero():
+    assert money(Decimal("-0.125")) == "-0.13"
+
+
 def test_uk_date():
     assert uk_date(date(2026, 10, 22)) == "22/10/2026"
 
