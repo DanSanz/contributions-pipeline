@@ -24,3 +24,5 @@ Bank holidays come from `scheme_common.calendar`.
 The agent skills in `.claude/skills/` are copied unchanged from https://github.com/mattpocock/skills at commit `5863806dd4e15c63174bee4e7515a4256792ecfa`, under the MIT licence in `.claude/skills/LICENSE`.
 
 Ask in #contributions-dev if you get stuck.
+
+This line is the demo of a required check on gate-demo.
